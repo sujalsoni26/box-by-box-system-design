@@ -1,5 +1,6 @@
 "use client";
 import { useRef, type ReactNode } from "react";
+import { openModal } from "@/lib/dialog";
 import { useBackdropDismiss } from "@/lib/hooks/use-backdrop-dismiss";
 import { Button, type ButtonVariant } from "./button";
 
@@ -27,7 +28,7 @@ export function ConfirmDialog({
   const backdrop = useBackdropDismiss(() => ref.current?.close());
   return (
     <>
-      <Button variant={triggerVariant} onClick={() => ref.current?.showModal()}>
+      <Button variant={triggerVariant} onClick={() => ref.current && openModal(ref.current)}>
         {trigger}
       </Button>
       <dialog

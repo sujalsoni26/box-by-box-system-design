@@ -12,6 +12,7 @@ import {
 import { ChevronDown, Copy, Maximize2, NotebookPen, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { openModal } from "@/lib/dialog";
 import { useBackdropDismiss } from "@/lib/hooks/use-backdrop-dismiss";
 import { cn } from "@/lib/utils";
 import { NOTE_MAX_LENGTH, useNotesHydrated, useNotesStore } from "@/stores/notes-store";
@@ -415,7 +416,7 @@ export function LessonNotesChip({ slug, title }: { slug: string; title: string }
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!open || !dialog) return;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) openModal(dialog);
     if (window.matchMedia("(pointer: fine)").matches) dialog.querySelector("textarea")?.focus();
     const unlock = lockScroll();
     return () => {
@@ -534,7 +535,7 @@ export function LessonNotesFocus({ slug, title }: { slug: string; title: string 
     const dialog = dialogRef.current;
     if (!open || !dialog) return;
     returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) openModal(dialog);
     const textarea = dialog.querySelector("textarea");
     if (textarea) {
       textarea.focus();

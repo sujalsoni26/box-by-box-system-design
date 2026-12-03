@@ -244,6 +244,16 @@
   }
 }
 
+/* ---------------- Dialogs the browser would not open as modals ----------------
+   lib/dialog.ts marks them; they stay in the middle of the window above everything (the diagram lightbox is
+   z-100), with a dimmed surround in place of the ::backdrop a modal gets. */
+dialog[data-modal-fallback][open] {
+  position: fixed;
+  inset-block: 0;
+  z-index: 1000;
+  box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--color-ink) 40%, transparent);
+}
+
 /* ---------------- Reduced motion ----------------
    Follows the operating system only; there is no site-wide speed setting. Animated Try it blocks
    have a local speed control that sets --sim-speed on their own subtree (sim-speed.tsx). */
