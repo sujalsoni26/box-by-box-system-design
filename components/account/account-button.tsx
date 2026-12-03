@@ -1,5 +1,6 @@
 "use client";
 import { LogIn } from "lucide-react";
+import { BodyPortal } from "@/components/ui/body-portal";
 import { warmUp } from "@/lib/cloud/controller";
 import { cn } from "@/lib/utils";
 import { useAccountStore } from "@/stores/account-store";
@@ -57,7 +58,10 @@ export function AccountButton() {
         )}
         {dot ? <span aria-hidden="true" className={cn("absolute right-1.5 top-1.5 size-2.5 rounded-full border-2 border-surface", dot)} /> : null}
       </button>
-      <AccountDialog />
+      {/* In <body>, not in the header: see BodyPortal. */}
+      <BodyPortal>
+        <AccountDialog />
+      </BodyPortal>
     </>
   );
 }

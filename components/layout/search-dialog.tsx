@@ -2,7 +2,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
+import { BodyPortal } from "@/components/ui/body-portal";
 import { glossary } from "@/data/glossary";
+import { openModal } from "@/lib/dialog";
 import { useBackdropDismiss } from "@/lib/hooks/use-backdrop-dismiss";
 import { lessons, lessonHref } from "@/lib/curriculum";
 import { cn } from "@/lib/utils";
@@ -66,7 +68,7 @@ export function SearchDialog() {
   const open = () => {
     setQuery("");
     setActive(0);
-    dialogRef.current?.showModal();
+    if (dialogRef.current) openModal(dialogRef.current);
     window.setTimeout(() => inputRef.current?.focus(), 0);
   };
   const close = () => dialogRef.current?.close();
@@ -101,12 +103,14 @@ export function SearchDialog() {
       >
         <Search aria-hidden="true" className="size-5" />
       </button>
+      {/* In <body>, not in the header: see BodyPortal. */}
+      <BodyPortal>
       <dialog
         ref={dialogRef}
         aria-label="Search"
         data-companion-avoid=""
         {...backdrop}
-        className="m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line-strong bg-surface p-0 text-ink shadow-[var(--shadow-lift)] backdrop:bg-ink/30 backdrop:backdrop-blur-[2px]"
+        className="fixed inset-0 m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line-strong bg-surface p-0 text-ink shadow-[var(--shadow-lift)] backdrop:bg-ink/30 backdrop:backdrop-blur-[2px]"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search aria-hidden="true" className="size-5 text-ink-3" />
@@ -160,6 +164,7 @@ export function SearchDialog() {
         </ul>
         <p className="border-t border-line px-4 py-2 text-xs text-ink-3">↑ ↓ to choose · Enter to open · Esc to close</p>
       </dialog>
+      </BodyPortal>
     </>
   );
 }
