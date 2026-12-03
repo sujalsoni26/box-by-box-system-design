@@ -34,6 +34,7 @@ import {
 } from "@/lib/cloud/controller";
 import { BASE_PASSWORD_RULES, passwordChecks, passwordProblems, type PasswordRules } from "@/lib/cloud/guards";
 import { welcomeSignedIn as welcome } from "@/lib/companion/reactions";
+import { closedToReopen, isModal, openModal } from "@/lib/dialog";
 import { useBackdropDismiss } from "@/lib/hooks/use-backdrop-dismiss";
 import { cn } from "@/lib/utils";
 import { useAccountStore, type AccountView } from "@/stores/account-store";
@@ -84,8 +85,8 @@ export function AccountDialog() {
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (view && !d.open) {
-      d.showModal();
+    if (view && !(d.open && isModal(d))) {
+      openModal(d);
       // Load Firebase now (whichever button opened the dialog), so the Google button can open its pop-up while the
       // click is still being handled; strict browsers (Safari, mobile) block pop-ups opened after a download.
       warmUp();
@@ -101,7 +102,9 @@ export function AccountDialog() {
       data-testid="account-dialog"
       data-view={view ?? ""}
       data-companion-avoid=""
-      onClose={close}
+      onClose={(e) => {
+        if (!closedToReopen(e.currentTarget)) close();
+      }}
       onCancel={close}
       onKeyDown={(e) => {
         // Keep Tab inside the dialog (the page behind is inert, but Tab could otherwise leave for the browser UI).
@@ -120,7 +123,7 @@ export function AccountDialog() {
           first.focus();
         }
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(26rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-line-strong bg-surface p-0 text-ink shadow-[var(--shadow-lift)] backdrop:bg-ink/40"
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(26rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-line-strong bg-surface p-0 text-ink shadow-[var(--shadow-lift)] backdrop:bg-ink/40"
     >
       {view ? (
         <div className="p-5 sm:p-6">
