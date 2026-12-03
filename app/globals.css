@@ -244,14 +244,26 @@
   }
 }
 
-/* ---------------- Dialogs the browser would not open as modals ----------------
-   lib/dialog.ts marks them; they stay in the middle of the window above everything (the diagram lightbox is
-   z-100), with a dimmed surround in place of the ::backdrop a modal gets. */
-dialog[data-modal-fallback][open] {
+/* ---------------- Dialogs ----------------
+   Every dialog here is a modal: the page behind is dimmed (each dialog's backdrop: colour) and slightly blurred.
+   An open dialog is also fixed in the window above the page's own layers (the diagram lightbox is z-100). For a
+   real modal this changes nothing (the top layer is above everything and already fixed); it keeps a dialog the
+   browser did not put in the top layer (seen on the live site in Edge) above the lesson content and on screen. */
+dialog::backdrop {
+  backdrop-filter: blur(3px);
+}
+dialog[open] {
   position: fixed;
   inset-block: 0;
   z-index: 1000;
-  box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--color-ink) 40%, transparent);
+}
+
+/* What stands in for ::backdrop when the browser would not open a dialog as a modal (lib/dialog.ts). */
+[data-modal-fallback-backdrop] {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in oklab, var(--color-ink) 40%, transparent);
+  backdrop-filter: blur(3px);
 }
 
 /* ---------------- Reduced motion ----------------
