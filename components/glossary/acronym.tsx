@@ -136,6 +136,8 @@ export function Acronym({ term, children }: AcronymProps) {
       <span
         ref={popRef}
         id={popId}
+        // Left out when the page's text is read (lib/readable-text.ts): Cache's topic facts, the outline.
+        data-glossary-popup=""
         popover="manual"
         role="group"
         aria-label={`${term} definition`}

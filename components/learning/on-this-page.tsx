@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { ChevronDown, TableOfContents } from "lucide-react";
 import { buildOutline, type OutlineCandidate, type OutlineEntry } from "@/lib/learning/outline";
+import { readableText } from "@/lib/readable-text";
 import { cn } from "@/lib/utils";
 import type { LessonHeading } from "@/lib/lesson-headings";
 
@@ -14,7 +15,7 @@ function collectCandidates(): OutlineCandidate[] {
     if (el.matches("h2, h3")) {
       // Headings inside a folded "Go deeper", a callout or a simulation belong to that block, not the outline.
       if (el.parentElement?.closest("details, aside, section, figure, [data-toc]")) return;
-      out.push({ id: el.id, label: el.textContent?.replace(/#$/, "") ?? "", level: el.tagName === "H2" ? 1 : 2 });
+      out.push({ id: el.id, label: readableText(el).replace(/#$/, ""), level: el.tagName === "H2" ? 1 : 2 });
       return;
     }
     out.push({ id: el.id, label: el.dataset.toc ?? "", level: el.dataset.tocLevel === "1" ? 1 : 2, minor: el.hasAttribute("data-toc-minor") });
