@@ -1,5 +1,6 @@
 import { catMeows } from "@/data/cat-meows";
 import { glossary } from "@/data/glossary";
+import { readableText } from "@/lib/readable-text";
 import type { Lesson } from "@/types/curriculum";
 
 /*
@@ -33,7 +34,8 @@ function markedSentences(root: ParentNode | null | undefined): string[] {
   if (!root) return [];
   const out: string[] = [];
   root.querySelectorAll("article mark").forEach((el) => {
-    const text = (el.textContent ?? "").replace(/\s+/g, " ").trim();
+    // Without the definition popup of a glossary term inside the highlight (it would be glued onto the sentence).
+    const text = readableText(el);
     if (text.length < MIN_MARK || text.length > MAX_MARK || text.split(" ").length < 4) return;
     out.push(tidy(text));
   });
