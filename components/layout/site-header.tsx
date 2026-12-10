@@ -28,10 +28,10 @@ function CourseProgress() {
   const p = overallProgress(hydrated ? completed : {});
   return (
     <Link href="/progress" className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-1 hover:bg-surface-2" title="Course progress">
-      {/* md to lg: the inline nav leaves the bar only a few pixels, so show just the percentage there (the bar stays
-          available to screen readers). */}
-      <ProgressBar value={p.fraction} label="Course progress" valueText={`${p.done} of ${p.total} lessons complete`} size="sm" className="md:max-lg:sr-only" />
-      <span className="w-[3.2rem] shrink-0 text-right font-mono text-xs font-semibold tabular-nums text-ink-2">{hydrated ? `${Math.round(p.fraction * 100)}%` : "–"}</span>
+      {/* Fits the space the nav leaves (its wrapper is a size container): the bar only when there is room for it, the
+          percentage only when that fits, so neither runs into the search button (both stay available to screen readers). */}
+      <ProgressBar value={p.fraction} label="Course progress" valueText={`${p.done} of ${p.total} lessons complete`} size="sm" className="@max-[9rem]:sr-only" />
+      <span className="w-[3.2rem] shrink-0 text-right font-mono text-xs font-semibold tabular-nums text-ink-2 @max-[4.5rem]:sr-only">{hydrated ? `${Math.round(p.fraction * 100)}%` : "–"}</span>
     </Link>
   );
 }
@@ -55,18 +55,26 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-bold transition-colors lg:px-3",
+                      "whitespace-nowrap rounded-lg px-2 py-2 text-sm font-bold transition-colors lg:px-3",
                       active ? "bg-accent-soft text-link" : "text-ink-2 hover:bg-surface-2 hover:text-ink",
                     )}
                   >
-                    {item.label}
+                    {/* Tablet widths: the short label, so all the tabs fit beside the progress bar and the buttons. */}
+                    {item.shortLabel ? (
+                      <>
+                        <span className="lg:hidden">{item.shortLabel}</span>
+                        <span className="hidden lg:inline">{item.label}</span>
+                      </>
+                    ) : (
+                      item.label
+                    )}
                   </Link>
                 </li>
               );
             })}
           </ul>
         </nav>
-        <div className="ml-auto flex min-w-0 max-w-xs flex-1 items-center">
+        <div className="@container ml-auto flex min-w-0 max-w-xs flex-1 items-center">
           <CourseProgress />
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -88,7 +96,7 @@ export function MobileNav() {
       data-companion-avoid=""
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-header pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-6">
+      <ul className="mx-auto grid max-w-lg grid-cols-7">
         {navItems.map((item) => {
           const active = isActive(pathname, item.href);
           const Icon = item.icon;
